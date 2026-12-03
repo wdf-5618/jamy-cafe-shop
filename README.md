@@ -35,15 +35,22 @@ Edit \`src/content.js\` after receiving the cafe owner's approved information. A
 
 Do not publish allergen-free, vegetarian, vegan, halal or other dietary claims unless the cafe has verified the preparation process and cross-contact information. Confirm the currency, portion sizes and taxes/service charges too.
 
-## Enquiry endpoint
+## Enquiry storage (Supabase)
 
-Copy \`.env.example\` to \`.env.local\` and set a secure HTTPS endpoint only after the owner confirms the destination:
+The visit/order enquiry form writes to the dedicated `cafe_enquiries` table when the two environment variables below are configured:
 
-\`\`\`env
-VITE_CAFE_ENQUIRY_ENDPOINT=
-\`\`\`
+```env
+VITE_SUPABASE_URL=https://ekkidlmvckzakpkexqng.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
 
-The endpoint should validate input, rate-limit requests, protect against spam and route enquiries to an authorised cafe mailbox. No API secrets belong in the frontend.
+Copy `.env.example` to `.env.local` for local development and add the project's publishable key. The key is designed for browser use. The app must never contain a Supabase secret/service-role key.
+
+Row Level Security is enabled. The public role can insert valid café enquiries only; it cannot read, update or delete submissions. The schema migration is in `supabase/migrations/` and is synchronized across the three website repositories because they share one dedicated Supabase project.
+
+A successful response means the enquiry was stored in Supabase. It does not send an email notification, confirm a reservation, accept an order or take payment. Without configuration, the form prepares copyable text and explicitly says nothing was sent, stored, reserved or charged.
+
+Before public launch, add bot/spam protection, confirm the café's privacy notice and retention rules, configure authorised staff access to submissions, and verify the menu, prices, allergens and business details.
 
 ## Owner verification required before public launch
 
