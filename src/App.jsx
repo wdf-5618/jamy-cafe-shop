@@ -239,7 +239,7 @@ function EnquiryForm() {
           <span>I agree that Jamy Cafe Shop may use these details to respond to this enquiry.</span>
         </label>
         <button className="button button-brown form-submit" type="submit" disabled={busy}>
-          {busy ? "Preparing…" : "Prepare my enquiry"} <Arrow />
+          {busy ? "Sending…" : "Send my enquiry"} <Arrow />
         </button>
         <p className="privacy-note">A request is not a confirmed booking or order. No payment is taken through this website.</p>
         {status && <div className={"form-status status-" + status.type} role={status.type === "error" ? "alert" : "status"}>{status.text}</div>}
