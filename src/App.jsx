@@ -133,10 +133,11 @@ function EnquiryForm() {
       desiredTime: String(values.get("desiredTime") || "").trim(),
       partySize: String(values.get("partySize") || "").trim(),
       details: String(values.get("details") || "").trim(),
+      consent: values.get("consent") === "on",
     };
 
-    if (!payload.name || !payload.contact || !payload.enquiryType) {
-      setStatus({ type: "error", text: "Please add your name, a contact number or messaging ID, and the type of enquiry." });
+    if (!payload.name || !payload.contact || !payload.enquiryType || !payload.consent) {
+      setStatus({ type: "error", text: "Please complete the required fields and confirm that the cafe may use your details to reply." });
       return;
     }
 
@@ -233,6 +234,10 @@ function EnquiryForm() {
             <textarea name="details" rows="4" maxLength="700" placeholder="Tell us what you would like to ask about. Please confirm menu items, prices and allergens directly with cafe staff." />
           </label>
         </div>
+        <label className="consent-field">
+          <input type="checkbox" name="consent" required />
+          <span>I agree that Jamy Cafe Shop may use these details to respond to this enquiry.</span>
+        </label>
         <button className="button button-brown form-submit" type="submit" disabled={busy}>
           {busy ? "Preparing…" : "Prepare my enquiry"} <Arrow />
         </button>
