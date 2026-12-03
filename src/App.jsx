@@ -148,7 +148,7 @@ function EnquiryForm() {
       if (result.sent) {
         form.reset();
         setDraft("");
-        setStatus({ type: "success", text: "Your enquiry has been sent. The cafe can confirm availability and any next steps." });
+        setStatus({ type: "success", text: "Your enquiry was saved successfully. Jamy Cafe Shop has not been notified automatically. This is not a confirmed booking or order." });
       } else {
         setDraft([
           "Jamy Cafe Shop — visit / order enquiry",
