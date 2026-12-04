@@ -67,3 +67,8 @@ Official brand assets, menu, prices, currency, food photos, ingredients/allergen
 - [ ] Connect and test the secure enquiry endpoint.
 - [ ] Confirm reservation/order and allergen policies before launch.
 - [ ] Run browser/device testing with final business content.
+
+
+## Demo preview and staff inbox
+
+See [STAFF-ACCESS-AND-DEMO.md](./STAFF-ACCESS-AND-DEMO.md) for the sample-data notice, staff sign-in setup, owner assignment SQL and remaining production prerequisites. The public-facing preview is deliberately marked DEMO PREVIEW ONLY. Do not remove that banner or use its sample business data until the owner approves the replacement information.
