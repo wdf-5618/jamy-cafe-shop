@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { cafe } from "./content.js";
 import { sendCafeEnquiry } from "./lib/enquiry.js";
+import StaffInbox from "./components/StaffInbox.jsx";
 
 function Arrow() {
   return (
@@ -55,7 +56,7 @@ function MenuSection() {
           <span className="eyebrow">MADE FOR THE MOMENT</span>
           <h2>Something good<br /><em>is on the menu.</em></h2>
         </div>
-        <p>Browse the cafe's current selection once the owner confirms the menu and prices.</p>
+        <p>Sample menu for design preview only. Items, ingredients and prices are illustrative placeholders, not the cafe's actual offer.</p>
       </div>
 
       {cafe.menuPublished && cafe.menuItems.length > 0 ? (
@@ -257,9 +258,14 @@ function EnquiryForm() {
 
 function App() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [showStaff, setShowStaff] = useState(false);
 
   return (
     <div className="app-shell" id="top">
+      <div className="demo-preview-banner" role="note">
+        <strong>DEMO PREVIEW ONLY</strong>
+        <span>Sample business details, programmes, menu items, prices and contacts. Not approved for real customer use.</span>
+      </div>
       <Header />
       <main id="main">
         <section className="hero">
@@ -367,11 +373,13 @@ function App() {
           </div>
         </section>
       </main>
+      {showStaff && <StaffInbox siteKey="cafe" table="cafe_enquiries" siteName="Jamy Cafe Shop" fields={[{key:"created_at",label:"Submitted"},{key:"name",label:"Name"},{key:"contact",label:"Phone / contact"},{key:"email",label:"Email"},{key:"enquiry_type",label:"Enquiry type"},{key:"desired_date",label:"Preferred date"},{key:"desired_time",label:"Preferred time"},{key:"party_size",label:"Party size"},{key:"details",label:"Details"}]} />}
       <footer className="site-footer">
         <div className="footer-inner">
           <a className="footer-brand" href="#top">jamy<span>.</span></a>
           <p>CAFE SHOP · A PLACE TO PAUSE</p>
           <a href="#top">BACK TO TOP ↑</a>
+          <button className="staff-access-trigger" type="button" onClick={() => setShowStaff((value) => !value)}>{showStaff ? "Close staff access" : "Staff access"}</button>
           <small>Menu, prices, address, contact details and opening hours must be verified by the cafe owner before public launch.</small>
         </div>
       </footer>
